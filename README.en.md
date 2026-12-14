@@ -6,6 +6,16 @@ I take online stores, 3D configurators and multilingual quote sites from require
 
 **AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
 
+## Cross-border store in production
+
+`Vue 3 · Java · MySQL · Redis · Docker · AWS Lightsail`
+
+I built and operate a multilingual storefront, including payment integration, reconciliation and AWS deployment. When shoppers return from checkout with an order still pending, the server checks with the provider. If payment remains unconfirmed, shoppers can open a support draft with the order reference already filled in.
+
+**[Architecture, payment investigation and four UI checks](portfolio/commerce/README.en.md)** · [Japanese case study PDF](portfolio/commerce/ec-case-ja.pdf)
+
+[![Paid order share rose from 28.0% to 43.4%. Order history uses fictional data.](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
+
 ## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
 
 `Rust · Axum · SQLite · WebAssembly`
@@ -20,14 +30,6 @@ Rank prospective buyers for Arita porcelain or Yame matcha, inspect the source e
 
 _Projects are anonymized. Local functional tests used simulated data and services. Deployment times come from GitHub Actions job logs._
 
-### Online store and order management
-
-`Next.js · TypeScript · React`
-
-I built search, wishlists, checkout and order management. To handle stale cart prices, the server looks up current prices and calculates totals using quantities, shipping, tax and discounts.
-
-> **Order API · 6 checks passed**　With a cart price of 900 and a catalog price of 1,200, two units produced a subtotal of 2,400. An empty cart, missing product, missing session or unverified account produced no order writes.
-
 ### 3D configurator and quote requests
 
 `Three.js · WebGL · GitHub Actions · Firebase Hosting`
@@ -39,6 +41,14 @@ I automated prerendering and deployment to Firebase Hosting with GitHub Actions.
 > **Browser check**　In Chromium, switching designs and changing quantity updated the quote draft both with WebGL enabled and with it disabled.
 
 > **Deployment results**　As of Dec 14, 2026, 19 of the last 20 deployments triggered by pushes to this site’s main branch succeeded. Median runtime for successful jobs was 93 seconds, excluding queue time.
+
+### Online store and order management
+
+`Next.js · TypeScript · React`
+
+I built search, wishlists, checkout and order management. To handle stale cart prices, the server looks up current prices and calculates totals using quantities, shipping, tax and discounts.
+
+> **Order API · 6 checks passed**　With a cart price of 900 and a catalog price of 1,200, two units produced a subtotal of 2,400. An empty cart, missing product, missing session or unverified account produced no order writes.
 
 ### B2B wholesale platform
 
