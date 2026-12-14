@@ -2,7 +2,9 @@
 
 [简体中文](README.md) · [日本語](README.ja.md) · **English**　·　**[One-page portfolio PDF](portfolio/ISLANDO-en.pdf)**
 
-I build online stores, 3D product configurators and multilingual quote sites, along with order dashboards and AI sales tools. I handle requirements, interface design, APIs, data processing, deployment and maintenance. Several sites are in production today.
+I take online stores, 3D configurators and multilingual quote sites from requirements through frontend and backend development to production and maintenance. I also build order dashboards and AI sales tools.
+
+**AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
 
 | [Branch Map](https://github.com/qw1840317740/branch-map) · Live preview | [Whiplash](https://github.com/qw1840317740/whiplash) · Local test report |
 | :--- | :--- |
@@ -11,7 +13,7 @@ I build online stores, 3D product configurators and multilingual quote sites, al
 
 ## Websites and business applications
 
-_These cases are anonymized. Local checks used synthetic data and test doubles for database calls, email delivery and order storage._
+_Projects are anonymized. Local functional tests used simulated data and services. Deployment times come from GitHub Actions job logs._
 
 ### Online store and order management
 
@@ -25,9 +27,13 @@ I built search, wishlists, checkout and order management. To handle stale cart p
 
 `Three.js · WebGL · GitHub Actions · Firebase Hosting`
 
-Customers choose materials, upload a logo and drag it into place. I kept selections independent of the renderer so quote drafts can read them directly. I automated deployment with GitHub Actions.
+Customers choose materials and position an uploaded logo. Quote drafts read their selections independently of the 3D renderer.
+
+I automated prerendering and deployment to Firebase Hosting with GitHub Actions. File hashes determine which assets need uploading, saving manual comparison time and reducing the risk of missing or selecting the wrong files.
 
 > **Browser check**　In Chromium, switching designs and changing quantity updated the quote draft both with WebGL enabled and with it disabled.
+
+> **Deployment results**　As of Dec 14, 2026, 19 of the last 20 deployments triggered by pushes to this site’s main branch succeeded. Median runtime for successful jobs was 93 seconds, excluding queue time.
 
 ### B2B wholesale platform
 
