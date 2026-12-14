@@ -1,10 +1,30 @@
-# ISLANDO · Full-stack web development and AI products
+# ISLANDO · I build business systems with AI coding agents
 
 [简体中文](README.md) · [日本語](README.ja.md) · **English**　·　**[One-page portfolio PDF](portfolio/ISLANDO-en.pdf)**
 
-I take online stores, 3D configurators and multilingual quote sites from requirements through frontend and backend development to production and maintenance. I also build order dashboards and AI sales tools.
+中文 / 日本語 / English · AI adoption, web development, ERP and business automation
+
+I turn business problems into systems that run and can be checked. I set the requirements and the definition of done, have AI coding agents (Codex, Claude Code) implement them, and verify the result with tests and real data before it goes into production. I have built and operated online stores, quote request flows, order dashboards and AI sales tools. On my own, I designed and run MemeScope, a decision-support system for on-chain market data.
 
 **AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
+
+## How I work
+
+1. **Write the spec and the definition of done first.** Before starting, I decide what counts as finished and which numbers will prove it.
+2. **Agents write the code, I make the calls.** I accept agent-written code only after tests, real data and logs confirm it. Anything I cannot confirm is recorded as unverified.
+3. **Keep a decision log.** MemeScope's policy changes are appended to a decision log, so another agent or another computer can pick the work up. [Whiplash](https://github.com/qw1840317740/whiplash) is the completion checker I built for this way of working.
+
+## MemeScope · Decision support for on-chain market data (personal project, private code)
+
+`Python 3.12 · Node.js · SQLite · systemd · nginx · Solana · Jupiter API`
+
+MemeScope tracks wallet trades on Solana and tests copy-trading strategies on a simulated ledger. **It never signs or broadcasts real transactions.** I own the design and the decisions; AI coding agents wrote most of the code.
+
+- **Operations**　A Python server and a Node.js transaction parser run on a VPS under systemd and nginx. Scheduled reports and notifications run from server-side timers.
+- **No guessed prices**　Trades are parsed with the open-source solana-dex-parser, first run side by side with the existing parser. Trades it cannot parse are recorded as unparsed instead of being given a guessed price.
+- **External API control**　All sell-quote requests go through one prioritized queue, rate-limited to 80% of the provider's published limit.
+- **Verify before switching**　A strategy change goes live only after out-of-sample validation, a comparison with the current baseline and human approval.
+- **Tests**　As of Nov 5, 2026, all 944 tests passed on the VPS.
 
 ## Cross-border store in production
 
