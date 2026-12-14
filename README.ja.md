@@ -6,10 +6,15 @@ EC、3D カスタマイズ、多言語の見積依頼サイトを要件定義か
 
 **AI を活用したクラウド構築・運用**　Google Cloud と AWS で、サーバー設定、デプロイ、障害調査に AI を活用しています。DNS・HTTPS・CDN の設定や、クラウドの AI サービスを使ったコンテンツ処理も担当しています。
 
-| [Branch Map](https://github.com/qw1840317740/branch-map) · ライブプレビュー | [Whiplash](https://github.com/qw1840317740/whiplash) · ローカルテスト結果 |
-| :--- | :--- |
-| ![サンプルデータによる見積業務の検討例](portfolio/branch-map.png) | ![テスト 43 件合格と Stop イベントの模擬実行](portfolio/whiplash.png) |
-| サンプルデータによる見積業務の検討例 · [実装と再現手順](verification/) | テスト 43 件合格と Stop イベントの模擬実行 · [テスト実行手順](verification/whiplash.md) |
+## [Minato](https://github.com/qw1840317740/minato) · 中小企業向け海外営業ワークスペース
+
+`Rust · Axum · SQLite · WebAssembly`
+
+有田焼と八女抹茶を題材に、海外の候補企業の選定、原文確認、英文提案の承認、担当者への引き継ぎまで試せます。Axum サーバーとオフライン版で Rust の業務ロジックを共有しています。未確認の納期を入力した際の承認制御も再現できます。
+
+**[オフラインデモ ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [ソースコード](https://github.com/qw1840317740/minato) · [営業シート PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [Rust テスト 11 件](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+
+[![Minato · 中小企業向け海外営業ワークスペース](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
 
 ## Web サイト・業務システム
 
@@ -56,6 +61,11 @@ next-intl で画面を多言語化し、購入条件を Zod で検証して Pris
 見込み客の検索、サイト情報の整理、適合度の評価、メールの起案を一つのツールにまとめました。担当者は修正を指示し、内容を確認して送信を判断できます。
 
 ## 公開コードで確認できる開発事例
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · ライブプレビュー | [Whiplash](https://github.com/qw1840317740/whiplash) · ローカルテスト結果 |
+| :--- | :--- |
+| ![サンプルデータによる見積業務の検討例](portfolio/branch-map.png) | ![テスト 43 件合格と Stop イベントの模擬実行](portfolio/whiplash.png) |
+| サンプルデータによる見積業務の検討例 · [実装と再現手順](verification/) | テスト 43 件合格と Stop イベントの模擬実行 · [テスト実行手順](verification/whiplash.md) |
 
 ### [Branch Map](https://github.com/qw1840317740/branch-map)
 

@@ -6,10 +6,15 @@
 
 **AI 辅助云部署与运维**　我在 Google Cloud 和 AWS 上用 AI 辅助配置服务器、部署网站和排查故障，管理 DNS、HTTPS 和 CDN，并接入云端 AI 服务处理内容。
 
-| [Branch Map](https://github.com/qw1840317740/branch-map) · 实时预览 | [Whiplash](https://github.com/qw1840317740/whiplash) · 本地测试报告 |
-| :--- | :--- |
-| ![报价方案演示，使用示例数据](portfolio/branch-map.png) | ![43 项测试通过，另附模拟停止事件的处理结果](portfolio/whiplash.png) |
-| 报价方案演示，使用示例数据 · [查看源码与复现步骤](verification/) | 43 项测试通过，另附模拟停止事件的处理结果 · [复现测试](verification/whiplash.md) |
+## [Minato](https://github.com/qw1840317740/minato) · 日本中小企业的海外客户开发工作台
+
+`Rust · Axum · SQLite · WebAssembly`
+
+用有田烧和八女抹茶两个案例，演示从候选企业排序、原文核对到英文提案审批和销售交接的全过程。Axum 服务端与离线版共享 Rust 业务逻辑。试着给提案加上一句未经确认的交期，观察审批如何被拦截。
+
+**[离线演示 ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [源码](https://github.com/qw1840317740/minato) · [销售交接单 PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [11 项 Rust 测试](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+
+[![Minato · 日本中小企业的海外客户开发工作台](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
 
 ## 网站与业务系统
 
@@ -56,6 +61,11 @@ _项目已匿名化。功能测试在本地使用模拟数据和服务，部署�
 我将潜在客户检索、网站资料整理、匹配度评分和邮件起草整合到一个工作台。销售人员可以给出改写要求，审核后自行决定是否发送。
 
 ## 可公开验证的工程实践
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · 实时预览 | [Whiplash](https://github.com/qw1840317740/whiplash) · 本地测试报告 |
+| :--- | :--- |
+| ![报价方案演示，使用示例数据](portfolio/branch-map.png) | ![43 项测试通过，另附模拟停止事件的处理结果](portfolio/whiplash.png) |
+| 报价方案演示，使用示例数据 · [查看源码与复现步骤](verification/) | 43 项测试通过，另附模拟停止事件的处理结果 · [复现测试](verification/whiplash.md) |
 
 ### [Branch Map](https://github.com/qw1840317740/branch-map)
 

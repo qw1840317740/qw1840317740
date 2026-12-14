@@ -6,10 +6,15 @@ I take online stores, 3D configurators and multilingual quote sites from require
 
 **AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
 
-| [Branch Map](https://github.com/qw1840317740/branch-map) · Live preview | [Whiplash](https://github.com/qw1840317740/whiplash) · Local test report |
-| :--- | :--- |
-| ![Quote planning with sample data](portfolio/branch-map.png) | ![43 tests passed, plus a simulated Stop hook walkthrough](portfolio/whiplash.png) |
-| Quote planning with sample data · [Source and reproduction steps](verification/) | 43 tests passed, plus a simulated Stop hook walkthrough · [Run the suite](verification/whiplash.md) |
+## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
+
+`Rust · Axum · SQLite · WebAssembly`
+
+Rank prospective buyers for Arita porcelain or Yame matcha, inspect the source excerpt and approve an English proposal for handoff. The Axum server and offline demo share the same Rust core. Try adding an unverified delivery promise to see the approval check in action.
+
+**[Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [11 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+
+[![Minato · Overseas sales workspace for Japanese SMEs](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
 
 ## Websites and business applications
 
@@ -56,6 +61,11 @@ I localized pages with next-intl, validated purchase requirements with Zod and s
 I combined prospect search, website research, fit scoring and email drafting. Sales staff can request revisions, review each draft and decide whether to send it.
 
 ## Engineering work you can verify
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · Live preview | [Whiplash](https://github.com/qw1840317740/whiplash) · Local test report |
+| :--- | :--- |
+| ![Quote planning with sample data](portfolio/branch-map.png) | ![43 tests passed, plus a simulated Stop hook walkthrough](portfolio/whiplash.png) |
+| Quote planning with sample data · [Source and reproduction steps](verification/) | 43 tests passed, plus a simulated Stop hook walkthrough · [Run the suite](verification/whiplash.md) |
 
 ### [Branch Map](https://github.com/qw1840317740/branch-map)
 
