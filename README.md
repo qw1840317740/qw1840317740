@@ -1,8 +1,13 @@
 # ISLANDO · 全栈 Web 开发与 AI 产品
 
-**简体中文** · [日本語](README.ja.md) · [English](README.en.md)
+**简体中文** · [日本語](README.ja.md) · [English](README.en.md)　·　**[单页作品集 PDF](portfolio/ISLANDO-zh.pdf)**
 
 我开发电商网站、3D 产品定制器和多语言询价平台，也为业务团队搭建订单后台和 AI 销售工具。我负责需求梳理、界面设计、前后端开发、部署和维护，多个网站已上线运营。
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · 实时预览 | [Whiplash](https://github.com/qw1840317740/whiplash) · 本地测试报告 |
+| :--- | :--- |
+| ![报价方案演示，使用示例数据](portfolio/branch-map.png) | ![43 项测试通过，另附模拟停止事件的处理结果](portfolio/whiplash.png) |
+| 报价方案演示，使用示例数据 · [查看源码与复现步骤](verification/) | 43 项测试通过，另附模拟停止事件的处理结果 · [复现测试](verification/whiplash.md) |
 
 ## 网站与业务系统
 

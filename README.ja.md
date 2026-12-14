@@ -1,8 +1,13 @@
 # ISLANDO · フルスタック Web 開発・AI プロダクト開発
 
-[简体中文](README.md) · **日本語** · [English](README.en.md)
+[简体中文](README.md) · **日本語** · [English](README.en.md)　·　**[実績紹介 PDF（1 ページ）](portfolio/ISLANDO-ja.pdf)**
 
 EC サイト、3D カスタマイズ、多言語の見積依頼サイトに加え、受注管理画面や AI 営業支援ツールを開発しています。要件整理、画面設計、API とデータ処理の実装からデプロイ、運用保守までを担当し、複数のサイトが現在も稼働しています。
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · ライブプレビュー | [Whiplash](https://github.com/qw1840317740/whiplash) · ローカルテスト結果 |
+| :--- | :--- |
+| ![サンプルデータによる見積業務の検討例](portfolio/branch-map.png) | ![テスト 43 件合格と Stop イベントの模擬実行](portfolio/whiplash.png) |
+| サンプルデータによる見積業務の検討例 · [実装と再現手順](verification/) | テスト 43 件合格と Stop イベントの模擬実行 · [テスト実行手順](verification/whiplash.md) |
 
 ## Web サイト・業務システム
 

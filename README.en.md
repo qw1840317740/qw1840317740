@@ -1,8 +1,13 @@
 # ISLANDO · Full-stack web development and AI products
 
-[简体中文](README.md) · [日本語](README.ja.md) · **English**
+[简体中文](README.md) · [日本語](README.ja.md) · **English**　·　**[One-page portfolio PDF](portfolio/ISLANDO-en.pdf)**
 
 I build online stores, 3D product configurators and multilingual quote sites, along with order dashboards and AI sales tools. I handle requirements, interface design, APIs, data processing, deployment and maintenance. Several sites are in production today.
+
+| [Branch Map](https://github.com/qw1840317740/branch-map) · Live preview | [Whiplash](https://github.com/qw1840317740/whiplash) · Local test report |
+| :--- | :--- |
+| ![Quote planning with sample data](portfolio/branch-map.png) | ![43 tests passed, plus a simulated Stop hook walkthrough](portfolio/whiplash.png) |
+| Quote planning with sample data · [Source and reproduction steps](verification/) | 43 tests passed, plus a simulated Stop hook walkthrough · [Run the suite](verification/whiplash.md) |
 
 ## Websites and business applications
 

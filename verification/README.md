@@ -34,3 +34,18 @@ PASS  Invalid edge rejected, last good preview preserved
 [Check source](check_preview.py) · [Renderer and HTTP server](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/branch_map.py#L74-L138) · [Browser client](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/preview.html#L52-L70)
 
 This check exercises the renderer and HTTP endpoints. It does not launch a browser or run the private web applications described on the profile.
+
+## Recreate the screenshot
+
+[截图输入数据 / サンプルデータ / Sample data](quote.json) · [实际画面 / 実行画面 / Captured preview](../portfolio/branch-map.png) · [Whiplash](whiplash.md)
+
+Run these commands from the same directory as above. Open the local address printed below in your browser. Stop the server with Ctrl+C. Layout and fonts can vary by system.
+
+```sh
+python3 branch-map/skills/branch-map/scripts/branch_map.py render profile/verification/quote.json preview-output
+python3 branch-map/skills/branch-map/scripts/branch_map.py serve preview-output --host 127.0.0.1 --port 3000
+```
+
+[http://127.0.0.1:3000](http://127.0.0.1:3000)
+
+The figures in this map are sample decision criteria for a fictional quote workflow. They are not usage statistics.

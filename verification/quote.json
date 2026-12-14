@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    {"id":"ROOT","label":"报价工具 · 先验证什么？"},
+    {"id":"A","label":"网页导入"},
+    {"id":"B","label":"人工整理旧报价"},
+    {"id":"C","label":"内部字段表"},
+    {"id":"D","label":"核对 5 份报价"},
+    {"id":"E","label":"再评估导入功能"}
+  ],
+  "edges": [
+    {"from":"ROOT","to":"A"},
+    {"from":"ROOT","to":"B"},
+    {"from":"ROOT","to":"C"},
+    {"from":"B","to":"D","label":"收集样本"},
+    {"from":"C","to":"D","label":"对照字段"},
+    {"from":"D","to":"E","label":"至少 4 份可共用字段"},
+    {"from":"A","to":"E"}
+  ],
+  "focus":"B"
+}
