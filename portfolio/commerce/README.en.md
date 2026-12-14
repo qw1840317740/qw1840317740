@@ -41,4 +41,4 @@ The processor also identified issuer restrictions on some cross-border payments.
 
 Comparing November 16–29 with November 30–December 13, 2026, order volume rose **112%**, new registrations rose **65.5%** and the share of orders paid went from **28.0% to 43.4%**. Most of the second period preceded the guidance. The 15.4 percentage point difference cannot be attributed to that release.
 
-Source data comes from weekly production summaries as of noon JST on December 14, 2026. I divided all paid orders in each 14-day cohort by all orders created in that cohort. Each period had fewer than 100 orders. Paid orders include subsequent refunds. The denominator includes orders with no payment attempt, so the metric cannot measure processor approval rates.
+Source data comes from weekly production summaries as of noon JST on December 14, 2026. I divided all paid orders in each 14-day cohort by all orders created in that cohort. Paid orders include subsequent refunds. The denominator includes orders with no payment attempt, so the metric cannot measure processor approval rates.
