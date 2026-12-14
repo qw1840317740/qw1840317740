@@ -12,7 +12,7 @@ I take online stores, 3D configurators and multilingual quote sites from require
 
 Rank prospective buyers for Arita porcelain or Yame matcha, inspect the source excerpt and approve an English proposal for handoff. The Axum server and offline demo share the same Rust core. Try adding an unverified delivery promise to see the approval check in action.
 
-**[Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [11 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+**[Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
 
 [![Minato · Overseas sales workspace for Japanese SMEs](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
 
