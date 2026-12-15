@@ -1,0 +1,163 @@
+{
+  "http": {
+    "clients": 8,
+    "plans": {
+      "after": "-> Limit: 20 row(s)  (cost=6.07 rows=20)\n    -> Covering index lookup on product using catalog_idx (category=42) (reverse)  (cost=6.07 rows=50)",
+      "before": "-> Limit: 20 row(s)  (cost=1.8 rows=2)\n    -> Filter: (product.category = 42)  (cost=1.8 rows=2)\n        -> Index scan on product using PRIMARY (reverse)  (cost=1.8 rows=20)"
+    },
+    "stages": {
+      "indexed": {
+        "count": 400,
+        "errors": 0,
+        "p50_ms": 3.607,
+        "p95_ms": 28.875,
+        "p99_ms": 33.885,
+        "requests_s": 1426.4,
+        "wall_s": 0.28
+      },
+      "orders_10k": {
+        "count": 960,
+        "errors": 0,
+        "p50_ms": 4.81,
+        "p95_ms": 35.539,
+        "p99_ms": 42.472,
+        "requests_s": 1033.5,
+        "wall_s": 0.929
+      },
+      "orders_1k": {
+        "count": 960,
+        "errors": 0,
+        "p50_ms": 6.286,
+        "p95_ms": 39.194,
+        "p99_ms": 47.558,
+        "requests_s": 793.9,
+        "wall_s": 1.209
+      },
+      "recheck": {
+        "count": 400,
+        "errors": 0,
+        "p50_ms": 23.518,
+        "p95_ms": 65.236,
+        "p99_ms": 84.304,
+        "requests_s": 241.1,
+        "wall_s": 1.659
+      },
+      "search": {
+        "count": 1600,
+        "errors": 0,
+        "p50_ms": 3.869,
+        "p95_ms": 32.73,
+        "p99_ms": 38.651,
+        "requests_s": 1275.8,
+        "wall_s": 1.254
+      },
+      "sustained": {
+        "count": 3000,
+        "errors": 0,
+        "p50_ms": 1.49,
+        "p95_ms": 5.068,
+        "p99_ms": 18.012,
+        "requests_s": 96.0,
+        "wall_s": 31.259
+      },
+      "unindexed": {
+        "count": 400,
+        "errors": 0,
+        "p50_ms": 25.276,
+        "p95_ms": 70.732,
+        "p99_ms": 80.588,
+        "requests_s": 236.2,
+        "wall_s": 1.693
+      }
+    },
+    "warmup_per_client": 10
+  },
+  "payments": {
+    "after_retry": {
+      "ledger": 1,
+      "order": "paid",
+      "outbox": 1,
+      "review": 0
+    },
+    "amount_mismatch": {
+      "ledger": 0,
+      "order": "open",
+      "outbox": 0,
+      "review": 1
+    },
+    "before_retry": {
+      "ledger": 0,
+      "order": "open",
+      "outbox": 0,
+      "review": 0
+    },
+    "cross_order": {
+      "ledger": 0,
+      "order": "open",
+      "outbox": 0,
+      "review": 1
+    },
+    "currency_mismatch": {
+      "ledger": 0,
+      "order": "open",
+      "outbox": 0,
+      "review": 2
+    },
+    "late_payment": {
+      "ledger": 0,
+      "order": "cancelled",
+      "outbox": 0,
+      "review": 1
+    },
+    "parallel": {
+      "jvms": 2,
+      "ledger": 1,
+      "order": "paid",
+      "outbox": 1,
+      "responses": {
+        "POSTED": 1,
+        "REPLAY": 23
+      },
+      "review": 0
+    },
+    "second_capture": {
+      "ledger": 1,
+      "order": "paid",
+      "outbox": 1,
+      "review": 1
+    },
+    "sequential_100": {
+      "ledger": 1,
+      "order": "paid",
+      "outbox": 1,
+      "review": 0
+    }
+  },
+  "recovery": {
+    "backup_ms": 142.0,
+    "cold_drill_ms": 8414.0,
+    "corrupt_copy_rejected": true,
+    "data_sha256": "e6256f7f8fa3935783b2088cfe0f1ddfe69875393550a515dd533833803ed676",
+    "files_checked": 24,
+    "import_ms": 1253.7,
+    "invariant_errors": 0,
+    "rows": {
+      "ledger": 4,
+      "orders": 10007,
+      "outbox": 4,
+      "product": 50000,
+      "review": 5
+    },
+    "verified_read_ms": 2249.2
+  },
+  "runtime": {
+    "arch": "x86_64",
+    "cpu_max": "200000 100000",
+    "java": "openjdk version \"21.0.13\" 2026-10-20",
+    "mysql": "8.4.13",
+    "os": "Linux",
+    "python": "3.12.14"
+  },
+  "samples_sha256": "9d328dbc617cba408253d1f05169b1bb5881440e9724ed266832c462abcbe6a9",
+  "source_sha256": "d508bb8ac0c1d6da71ae126d0ca10cd95ebcf426ae26fb54d0e65140ab7bb687"
+}

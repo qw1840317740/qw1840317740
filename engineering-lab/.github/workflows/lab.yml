@@ -1,0 +1,38 @@
+name: Verify synthetic commerce lab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - '*.py'
+      - 'tools/audit.py'
+      - 'reports/run.json'
+      - 'reports/requests.csv.gz'
+      - '.github/workflows/lab.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify published data
+        run: |
+          python3 tools/audit.py
+          python3 tools/test_audit.py
+      - name: Rerun in temporary MySQL instances
+        run: |
+          /usr/sbin/mysqld --version
+          python3 verify.py
+          python3 tools/audit.py latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-run
+          path: latest/

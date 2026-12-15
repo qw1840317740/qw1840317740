@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Lab · Commerce reliability</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#133138;font:16px/1.55 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:30px 5% 55px}
+header,footer,.hd,.key{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{font:700 12px/1.5 monospace;letter-spacing:1px;padding-block:16px;border-bottom:1px solid}header b:before{content:'';display:inline-block;background:#c64e34;width:12px;height:12px;margin-right:10px;transform:skewX(-15deg)}
+h1{font:500 clamp(36px,6vw,56px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:36px 0 14px}
+h2{font:600 22px/1.3 Georgia,serif;margin:0}small{font:600 14px monospace;color:#a13521;margin-right:9px}
+p{max-width:76ch;color:#405556;margin:12px 0}.grid{margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{border-top:2px solid #006859;padding:12px 0}strong{font:500 35px Georgia;color:#005c4d;display:block;margin-top:3px}section span{font-size:14px}
+article{border-top:1px solid #becac4;margin-top:25px;padding-top:22px}
+button{font:600 14px monospace;background:none;color:#15353b;padding:9px 13px;border:1px solid #abbab3;cursor:pointer}button[aria-pressed=true]{background:#006151;color:white}button:focus-visible{outline:3px solid #b63f25;outline-offset:1px}
+.line{display:grid;grid-template-columns:120px 1fr 93px;align-items:center;font-size:14px;margin:13px 0;gap:10px}
+.line b{text-align:right;font:600 14px monospace}.line i{background:#dae2de;height:18px}.line u{height:100%;display:block;background:#78918e}.line:nth-child(2) u{background:#006452}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8ede8;font-size:13px;padding:12px}summary{color:#006151;cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:525px;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px 6px;border-bottom:1px solid #d4dad6}th:first-child{text-align:left}footer{border-top:1px solid;border-bottom:0;margin-top:30px}
+@media(max-width:590px){.grid{grid-template-columns:1fr;gap:0}section{display:flex;align-items:center;justify-content:space-between}.line{grid-template-columns:94px 1fr 75px;gap:4px;font-size:12px}.line b{font-size:12px}strong{font-size:28px}}
+</style>
+<main><header><b>ISLANDO &nbsp; / &nbsp; ENGINEERING LAB</b><span>01 &nbsp; LAB REPORT</span></header>
+<h1>One payment, two workers.</h1>
+<p>Two JVMs handled the same synthetic receipt through 24 independent MySQL connections. One transaction posted. The other 23 returned a replay result.</p>
+<div class="grid"><section><span>Ledger entries</span><strong>1 / 24</strong></section><section><span>Files restored</span><strong>24 / 24</strong></section><section><span>Valid HTTP reads</span><strong>7,720 / 7,720</strong></section></div>
+<article><div class="hd"><h2><small>01</small> Catalog latency</h2><div id="buttons"><button aria-pressed="false">P50</button><button aria-pressed="true">P95</button><button aria-pressed="false">P99</button></div></div>
+<p>50,000 synthetic products · 8 clients · 400 timed reads per phase. Select a percentile to compare the same request sequence. Bars share a 100 ms scale.</p>
+<div id="chart" aria-live="polite"></div>
+<details><summary>Inspect the SQL execution plans</summary><pre>-&gt; Limit: 20 row(s)  (cost=1.8 rows=2)
+    -&gt; Filter: (product.category = 42)  (cost=1.8 rows=2)
+        -&gt; Index scan on product using PRIMARY (reverse)  (cost=1.8 rows=20)</pre><pre>-&gt; Limit: 20 row(s)  (cost=6.07 rows=20)
+    -&gt; Covering index lookup on product using catalog_idx (category=42) (reverse)  (cost=6.07 rows=50)</pre></details></article>
+<article><h2><small>02</small> Crash and recovery</h2><p>The worker stopped immediately after inserting the ledger row. MySQL rolled back the open transaction. Retrying produced one ledger row and one outbox entry. Outbound delivery is outside this test.</p>
+<p>The restore ran on a fresh database. Import took <b>1.254 s</b> including archive verification and file copy. The first verified HTTP read finished <b>2.249 s</b> after the import timer started. Both exclude MySQL provisioning. An intentionally damaged file failed verification.</p></article>
+<article><h2><small>03</small> Read checks</h2><p>Latency in milliseconds, measured from HTTP request to full response. Warm-up excluded. Order cohorts include seven additional payment test fixtures.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Latency results"><table><thead><tr><th>Phase</th><th>Reads</th><th>P50</th><th>P95</th><th>P99</th><th>Errors</th></tr></thead><tbody><tr><th scope="row">Before index</th><td>400</td><td>25.276</td><td>70.732</td><td>80.588</td><td>0</td></tr><tr><th scope="row">With index</th><td>400</td><td>3.607</td><td>28.875</td><td>33.885</td><td>0</td></tr><tr><th scope="row">Index removed</th><td>400</td><td>23.518</td><td>65.236</td><td>84.304</td><td>0</td></tr><tr><th scope="row">Prefix search</th><td>1,600</td><td>3.869</td><td>32.730</td><td>38.651</td><td>0</td></tr><tr><th scope="row">Orders · 1k fixtures</th><td>960</td><td>6.286</td><td>39.194</td><td>47.558</td><td>0</td></tr><tr><th scope="row">Orders · 10k fixtures</th><td>960</td><td>4.810</td><td>35.539</td><td>42.472</td><td>0</td></tr><tr><th scope="row">Paced reads</th><td>3,000</td><td>1.490</td><td>5.068</td><td>18.012</td><td>0</td></tr></tbody></table></div>
+<p>Loopback only. The final stage pauses 80 ms per client before each request. These measurements describe this local run and cannot predict production capacity.</p></article>
+<footer><span>MYSQL 8.4.13 · SYNTHETIC FIXTURES</span><span>SHA256 &nbsp; d508bb8ac0c1</span></footer></main>
+<script>
+const readings={"Before index": [25.276, 70.732, 80.588], "With index": [3.607, 28.875, 33.885], "Index removed": [23.518, 65.236, 84.304]};
+const buttons=[...document.querySelectorAll('button')];
+function draw(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ const chart=document.querySelector('#chart'); chart.replaceChildren();
+ for(const [label,series] of Object.entries(readings)){
+ const row=document.createElement('div');row.className='line';row.textContent=label;
+ const bg=document.createElement('i'), fill=document.createElement('u'), val=document.createElement('b');
+ fill.style.width=(100*series[i]/100)+'%';bg.append(fill);val.textContent=series[i].toFixed(3)+' ms';row.append(bg,val);chart.append(row);
+ }
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(i));draw(1);
+</script></html>

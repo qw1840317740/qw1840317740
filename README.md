@@ -16,6 +16,10 @@
 
 [![虚构商品与测试订单展示的商城首页、采购汇总、结算和客服界面](portfolio/commerce/overview-zh.png)](portfolio/commerce/README.md)
 
+### [Engineering Lab · 同一笔付款同时确认 24 次，会入账几次？](engineering-lab/README.zh.md)
+
+在独立的 Java / MySQL 实验中，两个 JVM 用 24 个连接同时确认一笔虚构付款，最终只写入 1 条流水和 1 条待发送事件。另有进程中断重试、备份恢复和索引对照测试。所有数据均为本地生成。
+
 ## [Minato](https://github.com/qw1840317740/minato) · 日本中小企业的海外客户开发工作台
 
 `Rust · Axum · SQLite · WebAssembly`

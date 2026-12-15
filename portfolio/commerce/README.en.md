@@ -74,3 +74,11 @@ The processor identified issuer restrictions on some international payments. On 
 Comparing November 16–29 with November 30–December 13, 2026, order volume rose **112%**, new registrations rose **65.5%** and the share of orders paid went from **28.0% to 43.4%**. Most of the second period preceded the guidance. The 15.4 percentage point difference cannot be attributed to that release.
 
 Source data comes from weekly production summaries as of noon JST on December 14, 2026. I divided all paid orders in each 14-day cohort by all orders created in that cohort. Paid orders include subsequent refunds. The denominator includes orders with no payment attempt, so the metric cannot measure processor approval rates.
+
+## Independent experiment with synthetic data
+
+**[Engineering Lab · What happens when 24 workers confirm one payment?](../../engineering-lab/README.en.md)**
+
+In a standalone Java and MySQL experiment, two JVMs used 24 connections to confirm one synthetic payment. The database held one ledger row and one pending event. The suite also covers retries after process death, backup restoration and a catalog index comparison. All data is synthetic.
+
+[Source and reproduction steps](../../engineering-lab/README.en.md)

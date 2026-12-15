@@ -16,6 +16,10 @@ I built and operate this live store, covering the storefront, extensions to a Ja
 
 [![Storefront, purchasing, checkout and support screens with fictional products and orders](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
 
+### [Engineering Lab · What happens when 24 workers confirm one payment?](engineering-lab/README.en.md)
+
+In a standalone Java and MySQL experiment, two JVMs used 24 connections to confirm one synthetic payment. The database held one ledger row and one pending event. The suite also covers retries after process death, backup restoration and a catalog index comparison. All data is synthetic.
+
 ## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
 
 `Rust · Axum · SQLite · WebAssembly`

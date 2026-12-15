@@ -16,6 +16,10 @@ EC、3D カスタマイズ、多言語の見積依頼サイトを要件定義か
 
 [![架空の商品とテスト注文を使ったストア、仕入れ、注文確認、問い合わせの画面](portfolio/commerce/overview-ja.png)](portfolio/commerce/README.ja.md)
 
+### [Engineering Lab · 同じ決済を 24 回同時に処理すると、入金は何件記録されるか](engineering-lab/README.md)
+
+Java と MySQL を使った独立実験で、2 つの JVM から 24 接続で同じ入金を処理しました。入金記録と送信待ちイベントは各 1 件でした。プロセス停止後の再試行、バックアップ復元、インデックスの効果も検証しました。すべてテスト用に生成したデータです。
+
 ## [Minato](https://github.com/qw1840317740/minato) · 中小企業向け海外営業ワークスペース
 
 `Rust · Axum · SQLite · WebAssembly`

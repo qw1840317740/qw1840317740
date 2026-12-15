@@ -1,0 +1,5 @@
+.cache/
+*.class
+__pycache__/
+latest/
+.ruff_cache/
