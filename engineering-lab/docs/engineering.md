@@ -56,3 +56,7 @@ python3 tools/ui_check.py
 ```
 
 Use CHROMIUM to select an existing executable. The UI check refreshes the local preview screenshot.
+
+### Reproduction on a second host
+
+[GitHub Actions run 49436207620](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620) repeated the assertions on Ubuntu 24.04 with MySQL 8.0.46. Catalog P95 was 28.450 ms before indexing, 5.044 ms with the index and 25.179 ms after removal. The five-table digest matched the local MySQL 8.4.13 run. Compare phases within each host. The hardware, scheduling and MySQL versions differ.

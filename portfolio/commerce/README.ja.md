@@ -81,4 +81,4 @@
 
 Java と MySQL を使った独立実験で、2 つの JVM から 24 接続で同じ入金を処理しました。入金記録と送信待ちイベントは各 1 件でした。プロセス停止後の再試行、バックアップ復元、インデックスの効果も検証しました。すべてテスト用に生成したデータです。
 
-[実装と再現手順](../../engineering-lab/README.md)
+[実装と再現手順](../../engineering-lab/README.md) · [GitHub Actions の再実行結果](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620)

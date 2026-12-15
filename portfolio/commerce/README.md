@@ -81,4 +81,4 @@
 
 在独立的 Java / MySQL 实验中，两个 JVM 用 24 个连接同时确认一笔虚构付款，最终只写入 1 条流水和 1 条待发送事件。另有进程中断重试、备份恢复和索引对照测试。所有数据均为本地生成。
 
-[查看源码与复跑方法](../../engineering-lab/README.zh.md)
+[查看源码与复跑方法](../../engineering-lab/README.zh.md) · [查看 GitHub Actions 复跑记录](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620)

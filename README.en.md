@@ -20,6 +20,8 @@ I built and operate this live store, covering the storefront, extensions to a Ja
 
 In a standalone Java and MySQL experiment, two JVMs used 24 connections to confirm one synthetic payment. The database held one ledger row and one pending event. The suite also covers retries after process death, backup restoration and a catalog index comparison. All data is synthetic.
 
+[GitHub Actions rerun](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620) · [Local run report](engineering-lab/reports/preview.png)
+
 ## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
 
 `Rust · Axum · SQLite · WebAssembly`

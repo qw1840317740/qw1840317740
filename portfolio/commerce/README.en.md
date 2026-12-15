@@ -81,4 +81,4 @@ Source data comes from weekly production summaries as of noon JST on December 14
 
 In a standalone Java and MySQL experiment, two JVMs used 24 connections to confirm one synthetic payment. The database held one ledger row and one pending event. The suite also covers retries after process death, backup restoration and a catalog index comparison. All data is synthetic.
 
-[Source and reproduction steps](../../engineering-lab/README.en.md)
+[Source and reproduction steps](../../engineering-lab/README.en.md) · [GitHub Actions rerun](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620)
