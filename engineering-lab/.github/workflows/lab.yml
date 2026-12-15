@@ -27,12 +27,28 @@ jobs:
         run: |
           python3 tools/audit.py
           python3 tools/test_audit.py
+      - name: Fetch pinned JDBC driver from a Maven Central mirror
+        run: |
+          mkdir -p .cache
+          jar=mysql-connector-j-8.4.0.jar
+          url="https://maven-central.storage-download.googleapis.com/maven2/com/mysql/mysql-connector-j/8.4.0/$jar"
+          if curl -fsSL --retry 2 --max-time 40 "$url" -o ".cache/$jar.part"; then
+            mv ".cache/$jar.part" ".cache/$jar"
+          fi
+          # The runner checks the pinned SHA-256 before use and falls back to Central on download failure.
       - name: Rerun in temporary MySQL instances
         run: |
           /usr/sbin/mysqld --version
           python3 verify.py
           python3 tools/audit.py latest
           python3 tools/render.py latest
+          {
+            echo '## Synthetic run on this hosted runner'
+            echo 'Payment outcomes, restore checks and HTTP samples are in the lab-run artifact.'
+            echo '~~~json'
+            jq '{payments, recovery, http: .http.stages, runtime}' latest/run.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lab-run
