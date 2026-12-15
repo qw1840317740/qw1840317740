@@ -6,15 +6,15 @@ I take online stores, 3D configurators and multilingual quote sites from require
 
 **AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
 
-## Cross-border store in production
+## Cross-border commerce · From a three-language store to fulfillment
 
-`Vue 3 · Java · MySQL · Redis · Docker · AWS Lightsail`
+`Vue 3 · Java 17 · MySQL · Redis · Docker · AWS Lightsail`
 
-I built and operate a multilingual storefront, including payment integration, reconciliation and AWS deployment. When shoppers return from checkout with an order still pending, the server checks with the provider. If payment remains unconfirmed, shoppers can open a support draft with the order reference already filled in.
+I built and operate this live store, covering the storefront, extensions to a Java backend and AWS operations. Customers shop in Simplified Chinese, Traditional Chinese or English, track deliveries and request support. Operators consolidate purchases by product, then check each order when packing.
 
-**[Architecture, payment investigation and four UI checks](portfolio/commerce/README.en.md)** · [Japanese case study PDF](portfolio/commerce/ec-case-ja.pdf)
+**[Explore the storefront, purchasing console and engineering checks](portfolio/commerce/README.en.md)** · [Japanese case study PDF](portfolio/commerce/ec-case-ja.pdf)
 
-[![Paid order share rose from 28.0% to 43.4%. Order history uses fictional data.](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
+[![Storefront, purchasing, checkout and support screens with fictional products and orders](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
 
 ## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
 

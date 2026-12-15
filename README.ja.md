@@ -6,15 +6,15 @@ EC、3D カスタマイズ、多言語の見積依頼サイトを要件定義か
 
 **AI を活用したクラウド構築・運用**　Google Cloud と AWS で、サーバー設定、デプロイ、障害調査に AI を活用しています。DNS・HTTPS・CDN の設定や、クラウドの AI サービスを使ったコンテンツ処理も担当しています。
 
-## 越境ECサイトの開発・運用
+## 越境ECの開発・運用 ｜ 3言語のストアから仕入れ・出荷まで
 
-`Vue 3 · Java · MySQL · Redis · Docker · AWS Lightsail`
+`Vue 3 · Java 17 · MySQL · Redis · Docker · AWS Lightsail`
 
-運営中の多言語ストアで、決済連携、入金照合、AWS へのデプロイを担当しています。購入者が決済画面から戻ると、未払いの注文について決済会社に照会します。確認が取れない場合は、注文番号を引き継いでサポートに問い合わせられます。
+運営中の越境ECで、ストアの開発、Java バックエンドの拡張、AWS での運用を一人で担当しています。購入者は簡体字・繁体字・英語で商品を選び、配送状況の確認や購入後の問い合わせができます。運営側は商品別に必要数をまとめて仕入れ、梱包時には注文別に照合できます。
 
-**[構成図・決済の調査事例・画面テスト4件](portfolio/commerce/README.ja.md)** · [事例 PDF](portfolio/commerce/ec-case-ja.pdf)
+**[ストア・仕入れ画面・業務フロー・動作検証](portfolio/commerce/README.ja.md)** · [事例 PDF](portfolio/commerce/ec-case-ja.pdf)
 
-[![決済完了率の推移（28.0% から 43.4%）とテスト用の注文一覧](portfolio/commerce/overview-ja.png)](portfolio/commerce/README.ja.md)
+[![架空の商品とテスト注文を使ったストア、仕入れ、注文確認、問い合わせの画面](portfolio/commerce/overview-ja.png)](portfolio/commerce/README.ja.md)
 
 ## [Minato](https://github.com/qw1840317740/minato) · 中小企業向け海外営業ワークスペース
 

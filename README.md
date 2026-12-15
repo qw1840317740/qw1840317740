@@ -6,15 +6,15 @@
 
 **AI 辅助云部署与运维**　我在 Google Cloud 和 AWS 上用 AI 辅助配置服务器、部署网站和排查故障，管理 DNS、HTTPS 和 CDN，并接入云端 AI 服务处理内容。
 
-## 跨境电商 · 在营项目
+## 跨境电商 · 从三语商城到采购履约
 
-`Vue 3 · Java · MySQL · Redis · Docker · AWS Lightsail`
+`Vue 3 · Java 17 · MySQL · Redis · Docker · AWS Lightsail`
 
-我开发并运营多语言商城，负责支付接入、订单核对与 AWS 部署。买家从收银台返回时，系统先确认是否已经付款。若一直未确认，买家可以携带订单号联系客服，消息由本人发送。
+我独立负责这家在营网店的前端开发、Java 后端扩展和 AWS 运维。买家用简中、繁中或英文选购，结算后可以查物流、联系客服和申请售后。运营端将不同订单的同款商品合并采购，再按订单逐件核对打包。
 
-**[查看系统架构、支付排查与四项前端测试](portfolio/commerce/README.md)** · [日文案例 PDF](portfolio/commerce/ec-case-ja.pdf)
+**[查看商城、采购后台、业务流程与技术验证](portfolio/commerce/README.md)** · [日文案例 PDF](portfolio/commerce/ec-case-ja.pdf)
 
-[![订单付款占比由 28.0% 升至 43.4%，右侧为脱敏订单截图](portfolio/commerce/overview-zh.png)](portfolio/commerce/README.md)
+[![虚构商品与测试订单展示的商城首页、采购汇总、结算和客服界面](portfolio/commerce/overview-zh.png)](portfolio/commerce/README.md)
 
 ## [Minato](https://github.com/qw1840317740/minato) · 日本中小企业的海外客户开发工作台
 
