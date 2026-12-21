@@ -28,9 +28,9 @@
 
 用有田烧和八女抹茶两个案例，演示从候选企业排序、原文核对到英文提案审批和销售交接的全过程。Axum 服务端与离线版共享 Rust 业务逻辑。试着给提案加上一句未经确认的交期，观察审批如何被拦截。
 
-**[离线演示 ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [源码](https://github.com/qw1840317740/minato) · [销售交接单 PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 项 Rust 测试](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+**[在线体验（免登录）](https://minato-porcelain.grittyhero4096.chatgpt.site)** · [离线演示 ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip) · [源码](https://github.com/qw1840317740/minato) · [销售交接单 PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 项 Rust 测试](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
 
-[![Minato · 日本中小企业的海外客户开发工作台](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
+[![Minato · 日本中小企业的海外客户开发工作台](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://minato-porcelain.grittyhero4096.chatgpt.site)
 
 ## 网站与业务系统
 

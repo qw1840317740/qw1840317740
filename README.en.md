@@ -28,9 +28,9 @@ In a standalone Java and MySQL experiment, two JVMs used 24 connections to confi
 
 Rank prospective buyers for Arita porcelain or Yame matcha, inspect the source excerpt and approve an English proposal for handoff. The Axum server and offline demo share the same Rust core. Try adding an unverified delivery promise to see the approval check in action.
 
-**[Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+**[Live demo (no sign-in)](https://minato-porcelain.grittyhero4096.chatgpt.site)** · [Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip) · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
 
-[![Minato · Overseas sales workspace for Japanese SMEs](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
+[![Minato · Overseas sales workspace for Japanese SMEs](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://minato-porcelain.grittyhero4096.chatgpt.site)
 
 ## Websites and business applications
 

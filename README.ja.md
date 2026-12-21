@@ -28,9 +28,9 @@ Java と MySQL を使った独立実験で、2 つの JVM から 24 接続で同
 
 有田焼と八女抹茶を題材に、海外の候補企業の選定、原文確認、英文提案の承認、担当者への引き継ぎまで試せます。Axum サーバーとオフライン版で Rust の業務ロジックを共有しています。未確認の納期を入力した際の承認制御も再現できます。
 
-**[オフラインデモ ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip)** · [ソースコード](https://github.com/qw1840317740/minato) · [営業シート PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [Rust テスト 18 件](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
+**[デモを試す（ログイン不要）](https://minato-porcelain.grittyhero4096.chatgpt.site)** · [オフラインデモ ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip) · [ソースコード](https://github.com/qw1840317740/minato) · [営業シート PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [Rust テスト 18 件](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
 
-[![Minato · 中小企業向け海外営業ワークスペース](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://github.com/qw1840317740/minato)
+[![Minato · 中小企業向け海外営業ワークスペース](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://minato-porcelain.grittyhero4096.chatgpt.site)
 
 ## Web サイト・業務システム
 
