@@ -1,6 +1,6 @@
 # Engineering Lab · 两个进程同时确认一笔付款
 
-[日本語](README.md) · **中文** · [English](README.en.md)
+[English](README.en.md) · [日本語](README.md) · **简体中文**　/　[返回中文主页](../README.zh.md)
 
 支付回调和主动查单都拿到了成功结果，谁负责入账？如果写完流水、还没更新订单，进程就退出了，下一次确认安全吗？
 

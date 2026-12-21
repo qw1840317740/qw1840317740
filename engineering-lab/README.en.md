@@ -1,6 +1,6 @@
 # Engineering Lab · Two workers, one receipt
 
-[日本語](README.md) · [中文](README.zh.md) · **English**
+**English** · [日本語](README.md) · [简体中文](README.zh.md)　/　[Back to Profile](../README.md)
 
 A webhook and a reconciliation job both confirm the same payment. Which worker posts it? What if that process dies between writing the ledger and updating the order?
 

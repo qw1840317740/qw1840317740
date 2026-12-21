@@ -1,14 +1,14 @@
 # Whiplash · Local test report
 
-[中文主页](../README.md) · [日本語](../README.ja.md) · [English](../README.en.md) · [Source](https://github.com/qw1840317740/whiplash/tree/3b433921f8a557b60cc69c05a6e2fdb43b951482)
+[English Profile](../README.md) · [日本語](../README.ja.md) · [简体中文](../README.zh.md) · [Source](https://github.com/qw1840317740/whiplash/tree/3b433921f8a557b60cc69c05a6e2fdb43b951482)
 
 ![Whiplash local test report](../portfolio/whiplash.png)
 
-报告汇总了本地运行的 43 项测试。下方三个状态来自单独的模拟演练，调用了真实的 Stop Hook。没有连接在线模型。
+The image shows a formatted report of 43 local tests. The three rows are a separate walkthrough using simulated events and the real Stop hook. No live model was involved.
 
 ローカルで実行した 43 件のテスト結果です。下の 3 つの状態は別途、模擬イベントを実際の Stop フックに渡した結果です。オンラインモデルは使用していません。
 
-The image shows a formatted report of 43 local tests. The three rows are a separate walkthrough using simulated events and the real Stop hook. No live model was involved.
+报告汇总了本地运行的 43 项测试。下方三个状态来自单独的模拟演练，调用了真实的 Stop Hook。没有连接在线模型。
 
 ## Run the suite
 
