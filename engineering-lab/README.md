@@ -1,6 +1,6 @@
 # Engineering Lab ｜ 決済処理が重なったらどうなるか
 
-**日本語** · [中文](README.zh.md) · [English](README.en.md)
+[English](README.en.md) · **日本語** · [简体中文](README.zh.md)　/　[プロフィールへ戻る](../README.ja.md)
 
 決済通知の受信中に、照合ジョブも同じ入金を検出したら、どちらが注文を更新するのか。Java と MySQL でこの競合を再現し、処理が途中で落ちた場合も含めて、別の接続から確定済みデータを検証しました。
 
