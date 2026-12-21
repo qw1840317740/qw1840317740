@@ -1,12 +1,12 @@
 # Engineering Lab ｜ 決済処理が重なったらどうなるか
 
-**日本語** · [中文](README.zh.md) · [English](README.en.md)
+[English](README.en.md) · **日本語** · [简体中文](README.zh.md)　/　[プロフィールへ戻る](../README.ja.md)
 
 決済通知の受信中に、照合ジョブも同じ入金を検出したら、どちらが注文を更新するのか。Java と MySQL でこの競合を再現し、処理が途中で落ちた場合も含めて、別の接続から確定済みデータを検証しました。
 
 **公開用に独立して実装した実験です。** すべての注文・商品・ファイルはテスト用に生成しました。以下はローカル環境での実測値です。
 
-[決済ロジック](src/Payment.java) · [テーブル定義](src/schema.sql) · [テストの判定条件](exercise.py) · [実測データ](reports/run.json) · [AI の利用と設計判断](docs/engineering.md)
+[決済ロジック](src/Payment.java) · [テーブル定義](src/schema.sql) · [テストの判定条件](exercise.py) · [実測データ](reports/run.json) · [設計判断と検証境界](docs/engineering.md)
 
 ![2つの JVM による決済の競合と、複合インデックスの有無による応答時間の比較](reports/preview.png)
 

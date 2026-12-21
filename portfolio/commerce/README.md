@@ -1,6 +1,6 @@
 # 跨境电商 · 从三语商城到采购履约
 
-**简体中文** · [日本語](README.ja.md) · [English](README.en.md)　/　[日文案例 PDF](ec-case-ja.pdf) · [返回主页](../../README.md)
+[English](README.en.md) · [日本語](README.ja.md) · **简体中文**　/　**[中文案例 PDF](ec-case-zh.pdf)** · [English PDF](ec-case-en.pdf) · [日本語 PDF](ec-case-ja.pdf) · [返回中文主页](../../README.zh.md)
 
 我独立负责这家在营网店的前端开发、Java 后端扩展和 AWS 运维。买家用简中、繁中或英文选购，结算后可以查物流、联系客服和申请售后。运营端将不同订单的同款商品合并采购，再按订单逐件核对打包。
 

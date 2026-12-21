@@ -1,6 +1,6 @@
 # Cross-border commerce · From a three-language store to fulfillment
 
-[简体中文](README.md) · [日本語](README.ja.md) · **English**　/　[Japanese case study PDF](ec-case-ja.pdf) · [Profile](../../README.en.md)
+**English** · [日本語](README.ja.md) · [简体中文](README.md)　/　**[Case study PDF (EN)](ec-case-en.pdf)** · [日本語 PDF](ec-case-ja.pdf) · [中文 PDF](ec-case-zh.pdf) · [Back to Profile](../../README.md)
 
 I built and operate this live store, covering the storefront, extensions to a Java backend and AWS operations. Customers shop in Simplified Chinese, Traditional Chinese or English, track deliveries and request support. Operators consolidate purchases by product, then check each order when packing.
 

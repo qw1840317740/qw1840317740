@@ -1,12 +1,12 @@
 # Engineering Lab · 两个进程同时确认一笔付款
 
-[日本語](README.md) · **中文** · [English](README.en.md)
+[English](README.en.md) · [日本語](README.md) · **简体中文**　/　[返回中文主页](../README.zh.md)
 
 支付回调和主动查单都拿到了成功结果，谁负责入账？如果写完流水、还没更新订单，进程就退出了，下一次确认安全吗？
 
 这是一套独立编写的 Java 和 MySQL 实验。所有订单、商品和文件都由脚本生成。下文只报告本地测量结果，不涉及在营网站的代码或数据。
 
-[支付事务](src/Payment.java) · [数据库约束](src/schema.sql) · [并发入口](src/Race.java) · [测试断言](exercise.py) · [完整结果](reports/run.json) · [AI 开发记录与取舍](docs/engineering.md)
+[支付事务](src/Payment.java) · [数据库约束](src/schema.sql) · [并发入口](src/Race.java) · [测试断言](exercise.py) · [完整结果](reports/run.json) · [设计取舍与测试边界](docs/engineering.md)
 
 ![独立实验报告，两个进程并发确认付款及商品查询索引前后对照](reports/preview.png)
 

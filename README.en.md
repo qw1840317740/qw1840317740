@@ -1,96 +1,76 @@
-# ISLANDO · Full-stack web development and AI products
+![ISLANDO · Full-stack web and product development](portfolio/hero-en.png)
 
-[简体中文](README.md) · [日本語](README.ja.md) · **English**　·　**[One-page portfolio PDF](portfolio/ISLANDO-en.pdf)**
+**English** · [日本語](README.ja.md) · [简体中文](README.zh.md)　|　**[One-page portfolio PDF](portfolio/ISLANDO-en.pdf)** · **[Commerce case study PDF](portfolio/commerce/ec-case-en.pdf)** · **[Minato live demo](https://minato-porcelain.grittyhero4096.chatgpt.site)**
 
-I take online stores, 3D configurators and multilingual quote sites from requirements through frontend and backend development to production and maintenance. I also build order dashboards and AI sales tools.
+I take online stores, 3D configurators, and B2B sales tools from requirements through frontend and backend implementation to production and maintenance. On AWS and Google Cloud, I handle server provisioning, Docker deployments, DNS/HTTPS/CDN configuration, and day-to-day operations. Working languages: English, Japanese, and Chinese (`UTC+9`).
 
-**AI-assisted cloud operations**　I use AI to help configure servers, deploy websites and troubleshoot issues on Google Cloud and AWS. I also manage DNS, HTTPS and CDN settings and integrate cloud AI services for content processing.
+## Cross-border commerce · Three-language store to fulfillment
 
-## Cross-border commerce · From a three-language store to fulfillment
+`Vue 3 · Java 17 · MySQL · Redis · Docker · Caddy · AWS Lightsail`
 
-`Vue 3 · Java 17 · MySQL · Redis · Docker · AWS Lightsail`
+I built and run this live cross-border store on my own, covering the storefront, Java backend extensions on Yudao, and AWS operations. Shoppers browse and pay in Simplified Chinese, Traditional Chinese, or English, check international shipping by weight, track parcels, and submit item-level support requests. On the operations side, staff consolidate purchasing quantities across open orders by product and switch back to per-order line items when packing boxes.
 
-I built and operate this live store, covering the storefront, extensions to a Java backend and AWS operations. Customers shop in Simplified Chinese, Traditional Chinese or English, track deliveries and request support. Operators consolidate purchases by product, then check each order when packing.
+**[Storefront, purchasing console & architecture](portfolio/commerce/README.en.md)** · **[Case study PDF (EN, 3 pp.)](portfolio/commerce/ec-case-en.pdf)** · [日本語 PDF](portfolio/commerce/ec-case-ja.pdf) · [中文 PDF](portfolio/commerce/ec-case-zh.pdf)
 
-**[Explore the storefront, purchasing console and engineering checks](portfolio/commerce/README.en.md)** · [Japanese case study PDF](portfolio/commerce/ec-case-ja.pdf)
+[![Storefront, purchasing console, checkout validation, and support screens using fictional products and test orders](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
 
-[![Storefront, purchasing, checkout and support screens with fictional products and orders](portfolio/commerce/overview-en.png)](portfolio/commerce/README.en.md)
+Comparing two consecutive 14-day production cohorts (Nov 16–29 vs. Nov 30–Dec 13, 2026; weekly rollups as of Dec 14 noon JST), order volume grew **112%**, new registrations rose **65.5%**, and the share of paid orders moved from **28.0% to 43.4%** (includes refunded orders and unattempted checkouts; reported as cohort movement rather than attributed to a single release).
 
 ### [Engineering Lab · What happens when 24 workers confirm one payment?](engineering-lab/README.en.md)
 
-In a standalone Java and MySQL experiment, two JVMs used 24 connections to confirm one synthetic payment. The database held one ledger row and one pending event. The suite also covers retries after process death, backup restoration and a catalog index comparison. All data is synthetic.
+`Java 21 · MySQL 8 · JDBC · Python · GitHub Actions`
 
-[GitHub Actions rerun](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620) · [Local run report](engineering-lab/reports/preview.png)
+Because the live store's payment code and records are private, I wrote a standalone Java and MySQL test suite using synthetic fixtures so anyone can reproduce the concurrency and recovery checks locally or in CI.
+
+[![Two JVMs confirming one receipt across 24 connections, paired with a 50,000-row MySQL index comparison](engineering-lab/reports/preview.png)](engineering-lab/README.en.md)
+
+| Question | What the suite verifies |
+| :--- | :--- |
+| Why not lock inside the JVM? | Webhooks and client status checks can land on separate processes. [`Payment.java`](engineering-lab/src/Payment.java) locks the order row (`FOR UPDATE`) and writes the ledger entry, order state, and outbox row in one transaction under unique receipt and order keys ([`schema.sql`](engineering-lab/src/schema.sql)). Across 24 concurrent connections from two JVMs, MySQL commits **1 ledger row and 1 outbox event**, returning 23 replays. |
+| What if a worker crashes mid-commit? | Killing the JVM right after the ledger insert leaves **0 committed rows** when checked from another connection, and retrying posts cleanly once. Mismatched amounts, wrong currencies, or payments after cancellation keep the order state intact and record a row for review. |
+| Was the `-59.2%` P95 drop just warm-up? | Querying the latest 20 items in a category across 50,000 products dropped from **70.732 ms to 28.875 ms P95** with a `(category, id)` covering index. Dropping the index on the same warmed JVM and MySQL instance brought P95 back to **65.236 ms** across 7,720 checked HTTP reads. |
+
+[Source & reproduction guide](engineering-lab/README.en.md) · [Design notes](engineering-lab/docs/engineering.md) · [GitHub Actions run](https://github.com/qw1840317740/qw1840317740/actions/runs/49436207620) · [Auditor negative tests](engineering-lab/tools/test_audit.py)
 
 ## [Minato](https://github.com/qw1840317740/minato) · Overseas sales workspace for Japanese SMEs
 
-`Rust · Axum · SQLite · WebAssembly`
+`Rust · Axum · SQLite · WebAssembly · Canvas`
 
-Rank prospective buyers for Arita porcelain or Yame matcha, inspect the source excerpt and approve an English proposal for handoff. The Axum server and offline demo share the same Rust core. Try adding an unverified delivery promise to see the approval check in action.
+Built around Arita porcelain and Yame matcha export scenarios, Minato lets small teams rank prospective overseas buyers, read the matched source sentences, approve an English outreach draft, and export a handoff PDF or CSV. The Axum + SQLite server and the zero-install offline browser build share the same Rust core crate.
 
 **[Live demo (no sign-in)](https://minato-porcelain.grittyhero4096.chatgpt.site)** · [Offline demo ZIP](https://github.com/qw1840317740/minato/raw/refs/heads/main/docs/Minato-demo.zip) · [Source](https://github.com/qw1840317740/minato) · [Sales handoff PDF](https://github.com/qw1840317740/minato/blob/main/docs/handoff.pdf) · [18 Rust tests](https://github.com/qw1840317740/minato/blob/main/tests/flow.rs)
 
 [![Minato · Overseas sales workspace for Japanese SMEs](https://raw.githubusercontent.com/qw1840317740/minato/main/docs/home.png)](https://minato-porcelain.grittyhero4096.chatgpt.site)
 
+Try adding `We ship within three days.` to a proposal draft: the approval check catches the unverified delivery promise and blocks sign-off. Companies whose websites explicitly decline cold outreach (such as *Halcyon Goods*, despite an 82/100 fit score) have drafting disabled automatically. Revision numbers in SQLite (`HTTP 409`) and `Web Locks API` in the browser prevent printing stale handoff sheets when another tab puts an account on hold.
+
 ## Websites and business applications
 
-_Projects are anonymized. Local functional tests used simulated data and services. Deployment times come from GitHub Actions job logs._
+_Client projects below are anonymized. Functional checks ran locally against mock services, and deployment timings come from GitHub Actions logs._
 
-### 3D configurator and quote requests
+### 3D product configurator and quote pipeline
 
 `Three.js · WebGL · GitHub Actions · Firebase Hosting`
 
-Customers choose materials and position an uploaded logo. Quote drafts read their selections independently of the 3D renderer.
+![3D viewport decoupled from selection state and automated hash-diff release pipeline](portfolio/systems-en.png)
 
-I automated prerendering and deployment to Firebase Hosting with GitHub Actions. File hashes determine which assets need uploading, saving manual comparison time and reducing the risk of missing or selecting the wrong files.
+Customers switch materials and drag an uploaded logo on the model while quote drafts read from a separate selection store rather than the 3D scene. In Chromium tests with WebGL both enabled and disabled, changing designs and quantities updated the quote draft identically. GitHub Actions prerenders pages and uploads only changed file hashes to Firebase Hosting: as of Dec 14, 2026, **19 of the last 20** main-branch pushes succeeded with a **93-second** median runtime (excluding queue wait).
 
-> **Browser check**　In Chromium, switching designs and changing quantity updated the quote draft both with WebGL enabled and with it disabled.
+### Transactional web & internal tools
 
-> **Deployment results**　As of Dec 14, 2026, 19 of the last 20 deployments triggered by pushes to this site’s main branch succeeded. Median runtime for successful jobs was 93 seconds, excluding queue time.
+| Project | Stack | Implementation & local verification |
+| :--- | :--- | :--- |
+| **Online store & order admin** | `Next.js · TypeScript · React` | Search, wishlists, checkout, and order management. To prevent stale cart totals, the order endpoint reloads catalog prices on submit (a cart price of `900` against a current price of `1,200` × 2 billed `2,400`; empty carts, missing items, or unverified accounts wrote no orders across **6 API checks**). |
+| **B2B wholesale catalog** | `Node.js · JavaScript · PostgreSQL` | Brand catalog, saved product lists, and bulk quote requests sharing one reference ID across the receipt screen and staff email. Across **3 API checks**, rejected mail delivery triggered a database rollback and invalid emails skipped both DB and mail calls. |
+| **Multilingual automotive site** | `Next.js · next-intl · Prisma · Zod` | Localized pages with `next-intl`, validated buyer requirements with `Zod`, and stored inquiries via `Prisma` with email notifications and quote-status tracking for staff. |
+| **Sales research & drafting desk** | `Next.js · TypeScript · PostgreSQL · LLM API` | Combined prospect search, website summaries, fit scoring, and revision prompts in one workspace, keeping review and sending under staff control. |
 
-### Online store and order management
-
-`Next.js · TypeScript · React`
-
-I built search, wishlists, checkout and order management. To handle stale cart prices, the server looks up current prices and calculates totals using quantities, shipping, tax and discounts.
-
-> **Order API · 6 checks passed**　With a cart price of 900 and a catalog price of 1,200, two units produced a subtotal of 2,400. An empty cart, missing product, missing session or unverified account produced no order writes.
-
-### B2B wholesale platform
-
-`JavaScript · Node.js · PostgreSQL`
-
-I connected a brand catalog and saved products to a bulk quote form. Staff can match the confirmation shown to the customer with their notification email using a shared reference.
-
-> **Inquiry API · 3 checks passed**　The references matched on success. When the mail service rejected a message, the API requested a rollback and returned an error. Invalid email addresses triggered neither database nor mail calls.
-
-### Multilingual automotive services site
-
-`Next.js · next-intl · Prisma · Zod`
-
-I localized pages with next-intl, validated purchase requirements with Zod and saved inquiries through Prisma. Staff receive email alerts and track quote and confirmation status in a dashboard.
-
-### AI sales workspace
-
-`Next.js · TypeScript · PostgreSQL · LLM API`
-
-I combined prospect search, website research, fit scoring and email drafting. Sales staff can request revisions, review each draft and decide whether to send it.
-
-## Engineering work you can verify
+## Open-source developer tools
 
 | [Branch Map](https://github.com/qw1840317740/branch-map) · Live preview | [Whiplash](https://github.com/qw1840317740/whiplash) · Local test report |
 | :--- | :--- |
 | ![Quote planning with sample data](portfolio/branch-map.png) | ![43 tests passed, plus a simulated Stop hook walkthrough](portfolio/whiplash.png) |
-| Quote planning with sample data · [Source and reproduction steps](verification/) | 43 tests passed, plus a simulated Stop hook walkthrough · [Run the suite](verification/whiplash.md) |
+| Sample quote-planning walkthrough · [Reproduction steps](verification/README.md) | 43 unit & regression tests · [Run the suite](verification/whiplash.md) |
 
-### [Branch Map](https://github.com/qw1840317740/branch-map)
-
-I built a live preview for a discussion map with Python and JavaScript. The server returns HTTP 304 for unchanged content. Edits produce new snapshots and invalid edges leave the last good preview intact.
-
-[Reproduce 3 checks](https://github.com/qw1840317740/qw1840317740/tree/main/verification) · [Browser client](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/preview.html#L52-L70) · [Renderer and HTTP server](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/branch_map.py#L74-L138) · [Walkthrough](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/examples/quote-workflow.md)
-
-### [Whiplash](https://github.com/qw1840317740/whiplash)
-
-I built a completion checker for Claude Code and Codex. To avoid interrupting unrelated sessions, regression tests distinguish an automatically listed tool description from a real invocation.
-
-[Session logic](https://github.com/qw1840317740/whiplash/blob/3b433921f8a557b60cc69c05a6e2fdb43b951482/skills/whiplash/scripts/whiplash.py#L335-L354) · [Regression test](https://github.com/qw1840317740/whiplash/blob/3b433921f8a557b60cc69c05a6e2fdb43b951482/tests/test_whiplash.py#L220-L235) · [CI history](https://github.com/qw1840317740/whiplash/actions/workflows/test.yml)
+* **[Branch Map](https://github.com/qw1840317740/branch-map)** (`Python · JavaScript · Graphviz`): Renders a live discussion graph while comparing options in Codex. Unchanged polls return `HTTP 304`, edits produce fresh snapshots, and invalid edges reject without overwriting the last good PNG. [Reproduce 3 checks](verification/README.md) · [Browser client](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/preview.html#L52-L70) · [Renderer & HTTP server](https://github.com/qw1840317740/branch-map/blob/435f3536110cf5906a5d162e7ff066fdfcb63b8a/skills/branch-map/scripts/branch_map.py#L74-L138)
+* **[Whiplash](https://github.com/qw1840317740/whiplash)** (`Python · Zero dependencies · GitHub Actions`): A Stop-hook completion checker for Claude Code and Codex that keeps long tasks running until `.whiplash/PLAN.md` and your verification command pass. Regression tests distinguish passive tool listings from real invocations so unrelated sessions are left alone. [Session check](https://github.com/qw1840317740/whiplash/blob/3b433921f8a557b60cc69c05a6e2fdb43b951482/skills/whiplash/scripts/whiplash.py#L335-L354) · [Regression test](https://github.com/qw1840317740/whiplash/blob/3b433921f8a557b60cc69c05a6e2fdb43b951482/tests/test_whiplash.py#L220-L235) · [CI workflow](https://github.com/qw1840317740/whiplash/actions/workflows/test.yml)

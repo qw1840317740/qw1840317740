@@ -1,12 +1,12 @@
 # Engineering Lab · Two workers, one receipt
 
-[日本語](README.md) · [中文](README.zh.md) · **English**
+**English** · [日本語](README.md) · [简体中文](README.zh.md)　/　[Back to Profile](../README.md)
 
 A webhook and a reconciliation job both confirm the same payment. Which worker posts it? What if that process dies between writing the ledger and updating the order?
 
 This independent Java and MySQL experiment uses synthetic orders, products and files. All measurements come from a local run.
 
-[Transaction](src/Payment.java) · [Schema](src/schema.sql) · [Race](src/Race.java) · [Assertions](exercise.py) · [Run data](reports/run.json) · [AI use and trade-offs](docs/engineering.md)
+[Transaction](src/Payment.java) · [Schema](src/schema.sql) · [Race](src/Race.java) · [Assertions](exercise.py) · [Run data](reports/run.json) · [Design notes](docs/engineering.md)
 
 ![Report showing one ledger entry after 24 attempts and three catalog latency measurements](reports/preview.png)
 

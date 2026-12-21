@@ -1,10 +1,10 @@
 # Branch Map · HTTP preview check
 
-[中文主页](../README.md) · [日本語](../README.ja.md) · [English](../README.en.md)
+[English Profile](../README.md) · [日本語](../README.ja.md) · [简体中文](../README.zh.md)
 
-这个脚本用虚构数据测试公开版 Branch Map。无需账号、API 密钥或公司代码。<br>
+Run a local integration check on the public Branch Map project. It uses a temporary directory, a loopback HTTP server and synthetic data.<br>
 公開版の Branch Map を架空のデータで検証します。アカウント、API キー、非公開のコードは不要です。<br>
-Run a local integration check on the public Branch Map project. It uses a temporary directory, a loopback HTTP server and synthetic data.
+这个脚本用虚构数据测试公开版 Branch Map。无需账号、API 密钥或公司代码。
 
 ## Run
 
