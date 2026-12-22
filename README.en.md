@@ -24,8 +24,6 @@ An open-source workspace that helps small Japanese makers find overseas buyers a
 
 ### Payment concurrency lab
 
-[![Lab report: one payment, two workers](profile/payment-lab.png)](engineering-lab/README.en.md)
-
 Two Java processes confirm the same payment over 24 MySQL connections. One ledger row is written and the other 23 attempts replay safely, and a crash mid-transaction recovers cleanly. It runs in CI on synthetic data.
 
 [Source and results →](engineering-lab/README.en.md)

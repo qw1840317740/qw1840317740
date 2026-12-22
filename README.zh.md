@@ -24,8 +24,6 @@
 
 ### 支付并发实验
 
-[![实验报告：一笔付款，两个进程](profile/payment-lab.png)](engineering-lab/README.zh.md)
-
 两个 Java 进程通过 24 个 MySQL 连接同时确认同一笔付款。账本只写入一行，其余 23 次都安全地按重放处理，事务中途崩溃也能正确恢复。用虚构数据在 CI 上运行。
 
 [源码和结果 →](engineering-lab/README.zh.md)
