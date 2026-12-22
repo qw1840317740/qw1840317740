@@ -1,14 +1,12 @@
 """Build the profile hero image (light and dark) from two screens.
 
-    python3 tools/profile_hero.py            # on-chain window marked as placeholder
-    python3 tools/profile_hero.py --final    # drop the placeholder label
+    python3 tools/profile_hero.py
 
 Inputs:  profile/screens/store.png    the online store
-         profile/screens/onchain.png  the on-chain project (about 16:9)
+         profile/screens/lockstep.png Lockstep's first screen (16:9)
 Outputs: profile/hero-light.png, profile/hero-dark.png
 
-To show the real on-chain project, replace profile/screens/onchain.png with a
-screenshot of it and run with --final. Needs Pillow and the Inter font family
+To change a window, replace its screen and run the script again. Needs Pillow and the Inter font family
 (set INTER_DIR if it is not in /usr/share/fonts/opentype/inter/).
 """
 import os
@@ -17,7 +15,6 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.environ.get('INTER_DIR', '/usr/share/fonts/opentype/inter/')
-FINAL = '--final' in sys.argv
 
 THEMES = {
     'light': dict(bg=((238, 241, 247), (204, 212, 227)), title=(16, 19, 24), sub=(86, 95, 110),
@@ -97,25 +94,25 @@ def build(mode):
     d.text((s(110), s(272)), 'Full-stack engineer', font=font('Inter-Medium.otf', 38), fill=t['sub'])
 
     store = Image.open(os.path.join(ROOT, 'profile/screens/store.png')).convert('RGB')
-    chain = Image.open(os.path.join(ROOT, 'profile/screens/onchain.png')).convert('RGB')
-    chain_label = 'on-chain project' if FINAL else 'on-chain project  ·  in progress  ·  placeholder art'
-    big = window(chain, s(1000), chain_label, t)
-    small = window(store, s(860), 'cross-border store  ·  live', t)
+    chain = Image.open(os.path.join(ROOT, 'profile/screens/lockstep.png')).convert('RGB')
+    chain_label = 'lockstep  ·  one real Solana block'
+    big = window(chain, s(1020), chain_label, t)
+    small = window(store, s(780), 'cross-border store  ·  live', t)
     r = s(18)
-    bx, by = s(720), s(120)
-    drop_shadow(c, (bx, by, bx + big.width, by + big.height), r, s(40), t['shadow'])
+    # the store sits behind; Lockstep, the main piece, sits in front
+    sx, sy = s(104), s(476)
+    drop_shadow(c, (sx, sy, sx + small.width, sy + small.height), r, s(40), t['shadow'])
+    c.paste(small, (sx, sy), rounded(small.size, r))
+    edge(c, (sx, sy, sx + small.width, sy + small.height), r, t)
+    bx, by = s(690), s(112)
     if t['glow']:
         g = Image.new('L', size, 0)
         ImageDraw.Draw(g).ellipse((bx + s(150), by - s(60), bx + big.width - s(150), by + big.height + s(60)), fill=90)
         g = g.filter(ImageFilter.GaussianBlur(s(120)))
         c.paste(Image.new('RGB', size, t['glow']), (0, 0), g)
-        drop_shadow(c, (bx, by, bx + big.width, by + big.height), r, s(40), t['shadow'])
+    drop_shadow(c, (bx, by, bx + big.width, by + big.height), r, s(44), t['shadow'] + 20)
     c.paste(big, (bx, by), rounded(big.size, r))
     edge(c, (bx, by, bx + big.width, by + big.height), r, t)
-    sx, sy = s(104), s(452)
-    drop_shadow(c, (sx, sy, sx + small.width, sy + small.height), r, s(40), t['shadow'] + 20)
-    c.paste(small, (sx, sy), rounded(small.size, r))
-    edge(c, (sx, sy, sx + small.width, sy + small.height), r, t)
 
     out = c.resize((W, H), Image.LANCZOS).convert('RGBA')
     out.putalpha(rounded((W, H), 28))
