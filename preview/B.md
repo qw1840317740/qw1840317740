@@ -7,7 +7,7 @@
 
 **Cross-border online store**　A live store in three languages that I build and run alone. Paid orders rose from 28.0% to 43.4%. [Case study](../portfolio/commerce/README.en.md)
 
-**Minato**　An open-source sales workspace for Japanese makers. One Rust core runs as a server and as an offline WebAssembly app. [Live demo](https://minato-porcelain.grittyhero4096.chatgpt.site) · [Source](https://github.com/qw1840317740/minato)
+**On-chain project**　In progress. Placeholder until it ships.
 
 **Payment concurrency lab**　24 concurrent confirmations of one payment produce one ledger row. [Results](../engineering-lab/README.en.md)
 
