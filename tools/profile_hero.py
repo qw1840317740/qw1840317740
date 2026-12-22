@@ -56,19 +56,19 @@ def rounded(size, r):
 
 
 def window(screen, width, label, t):
-    bar = s(46)
+    bar = s(60)
     im = screen.resize((width, round(screen.height * width / screen.width)), Image.LANCZOS)
     f = Image.new('RGB', (width, im.height + bar), t['bar'])
     d = ImageDraw.Draw(f)
     for i, col in enumerate([(237, 106, 94), (245, 191, 79), (98, 197, 84)]):
-        x = s(22 + i * 24)
-        d.ellipse((x, s(17), x + s(13), s(30)), fill=col)
-    fnt = font('Inter-Medium.otf', 17)
+        x = s(24 + i * 28)
+        d.ellipse((x, s(22), x + s(16), s(38)), fill=col)
+    fnt = font('Inter-Medium.otf', 23)
     tw = d.textlength(label, font=fnt)
-    pw = tw + s(36)
+    pw = tw + s(40)
     x0 = (width - pw) / 2
-    d.rounded_rectangle((x0, s(10), x0 + pw, s(36)), s(13), fill=t['pill'])
-    d.text((x0 + s(18), s(13)), label, font=fnt, fill=t['bar_text'])
+    d.rounded_rectangle((x0, s(12), x0 + pw, s(48)), s(18), fill=t['pill'])
+    d.text((x0 + s(20), s(16)), label, font=fnt, fill=t['bar_text'])
     f.paste(im, (0, bar))
     return f
 
