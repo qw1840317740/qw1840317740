@@ -1,6 +1,6 @@
 # 越境ECの開発・運用 ｜ 3言語のストアから仕入れ・出荷まで
 
-[English](README.en.md) · **日本語** · [简体中文](README.md)　/　**[事例 PDF（日本語）](ec-case-ja.pdf)** · [English PDF](ec-case-en.pdf) · [中文 PDF](ec-case-zh.pdf) · [プロフィールへ戻る](../../README.ja.md)
+[English](README.en.md) · **日本語** · [简体中文](README.md)　/　[プロフィールへ戻る](../../README.ja.md)
 
 運営中の越境ECで、ストアの開発、Java バックエンドの拡張、AWS での運用を一人で担当しています。購入者は簡体字・繁体字・英語で商品を選び、配送状況の確認や購入後の問い合わせができます。運営側は商品別に必要数をまとめて仕入れ、梱包時には注文別に照合できます。
 
